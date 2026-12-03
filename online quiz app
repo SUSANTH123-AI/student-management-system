@@ -1,0 +1,23 @@
+
+let score = 0;
+let answered = false;
+
+function checkAnswer(answer) {
+    if (answered) return;
+
+    answered = true;
+
+    if (answer === "A") {
+        score++;
+        document.getElementById("result").innerText =
+            "Correct Answer!";
+    } else {
+        document.getElementById("result").innerText =
+            "Wrong Answer!";
+    }
+}
+
+function nextQuestion() {
+    document.getElementById("result").innerText =
+        "Your Score: " + score;
+}
