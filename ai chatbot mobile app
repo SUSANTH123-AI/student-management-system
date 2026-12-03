@@ -1,0 +1,109 @@
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyAIApp());
+}
+
+class MyAIApp extends StatelessWidget {
+  const MyAIApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'My AI Chatbot',
+      theme: ThemeData.dark(),
+      home: const ChatScreen(),
+    );
+  }
+}
+
+class ChatScreen extends StatefulWidget {
+  const ChatScreen({super.key});
+
+  @override
+  State<ChatScreen> createState() => _ChatScreenState();
+}
+
+class _ChatScreenState extends State<ChatScreen> {
+  final controller = TextEditingController();
+
+  final messages = <Map<String, String>>[];
+
+  void sendMessage() {
+    final text = controller.text.trim();
+
+    if (text.isEmpty) return;
+
+    setState(() {
+      messages.add({
+        'sender': 'You',
+        'message': text,
+      });
+
+      messages.add({
+        'sender': 'AI',
+        'message': 'Hello! I received your message: $text',
+      });
+
+      controller.clear();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('🤖 My AI Chatbot'),
+        backgroundColor: Colors.deepPurple,
+      ),
+
+      body: Column(
+        children: [
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.all(12),
+              itemCount: messages.length,
+              itemBuilder: (context, index) {
+                final item = messages[index];
+
+                return Card(
+                  child: ListTile(
+                    title: Text(item['sender']!),
+                    subtitle: Text(item['message']!),
+                  ),
+                );
+              },
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: controller,
+                    decoration: const InputDecoration(
+                      hintText: 'Ask me anything...',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ),
+
+                IconButton(
+                  onPressed: sendMessage,
+                  icon: const Icon(
+                    Icons.send,
+                    color: Colors.deepPurpleAccent,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
